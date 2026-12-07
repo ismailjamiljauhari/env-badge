@@ -1,0 +1,13 @@
+{
+  "name": "env-badge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome extension that color-codes production, staging and local tabs.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/matcher.test.js",
+    "check": "for f in *.js; do node --check \"$f\" || exit 1; done && node -e \"JSON.parse(require('fs').readFileSync('manifest.json','utf8'))\" && echo OK",
+    "build": "bash scripts/build.sh"
+  },
+  "engines": { "node": ">=18" }
+}

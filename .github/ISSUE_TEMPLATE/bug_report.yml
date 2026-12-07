@@ -1,0 +1,48 @@
+name: 🐛 Bug report
+description: Something isn't working as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting! English or Bahasa Indonesia are both fine.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: pattern
+    attributes:
+      label: Rule pattern
+      placeholder: "*.prod.company.com"
+  - type: input
+    id: url
+    attributes:
+      label: Example URL (remove anything sensitive)
+      placeholder: "https://api.prod.company.com:8443/users"
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Add rule ...
+        2. Open ...
+        3. See ...
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chrome 131 / Edge / Brave / Arc
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Env Badge version
+      placeholder: "1.0.0"
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or console errors

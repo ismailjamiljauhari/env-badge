@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Env Badge — Pengaturan</title>
+  <style>
+    :root{--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+    @media (prefers-color-scheme: dark){:root{--bg:#0b1120;--card:#111827;--line:#1f2937;--text:#e5e7eb;--muted:#94a3b8}}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    main{max-width:1040px;margin:0 auto;padding:32px 24px 64px}
+    h1{font-size:22px;margin:0 0 4px} h2{font-size:15px;margin:0 0 12px}
+    p.lead{color:var(--muted);margin:0 0 24px}
+    section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:20px}
+    table{width:100%;border-collapse:collapse}
+    th{text-align:left;font-size:12px;font-weight:600;color:var(--muted);padding:6px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+    td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+    tr.off td:not(:first-child){opacity:.45}
+    tr.hit{outline:2px solid var(--accent);outline-offset:-2px}
+    input[type=text],select{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);font:inherit}
+    input.bad{border-color:#dc2626}
+    input[type=color]{width:36px;height:30px;padding:0;border:1px solid var(--line);border-radius:6px;background:none;cursor:pointer}
+    .c{text-align:center}
+    button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+    button:hover{border-color:var(--accent)}
+    button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+    button.icon{padding:4px 8px;border:none;background:none;color:var(--muted)}
+    button.icon:hover{color:var(--text)}
+    .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .preview{display:inline-block;padding:3px 10px;border-radius:4px;font-size:11px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
+    .muted{color:var(--muted)} code{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:12.5px}
+    ul.help{margin:0;padding-left:18px;color:var(--muted)} ul.help li{margin:4px 0}
+    #testResult{margin-top:10px}
+    #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:8px 16px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
+    #toast.show{opacity:1}
+  </style>
+</head>
+<body>
+<main>
+  <h1>Env Badge</h1>
+  <p class="lead">Aturan dicek dari atas ke bawah, dan aturan pertama yang cocok yang dipakai. Perubahan tersimpan otomatis dan langsung berlaku di tab yang terbuka.</p>
+
+  <section>
+    <div class="row" style="justify-content:space-between;margin-bottom:12px">
+      <h2 style="margin:0">Aturan</h2>
+      <div class="row" id="presets"></div>
+    </div>
+    <table>
+      <thead><tr>
+        <th class="c">Aktif</th><th style="width:30%">Pola URL</th><th>Label</th><th>Warna</th>
+        <th>Posisi</th><th class="c" title="Garis tepi berwarna di sekeliling layar">Bingkai</th>
+        <th class="c" title="Tambahkan [LABEL] di judul tab">Judul tab</th><th>Pratinjau</th><th></th>
+      </tr></thead>
+      <tbody id="rules"></tbody>
+    </table>
+    <div class="row" style="margin-top:14px"><button class="primary" id="add">+ Tambah aturan</button></div>
+  </section>
+
+  <section>
+    <h2>Uji URL</h2>
+    <input type="text" id="testUrl" placeholder="https://admin.perusahaan.com/users">
+    <div id="testResult" class="muted">Ketik URL untuk melihat aturan mana yang cocok.</div>
+  </section>
+
+  <section>
+    <h2>Cara menulis pola</h2>
+    <ul class="help">
+      <li><code>admin.perusahaan.com</code> cocok dengan host itu persis, port dan path apa pun.</li>
+      <li><code>*.prod.perusahaan.com</code> cocok dengan semua subdomain prod. Tanda <code>*</code> berarti "apa saja".</li>
+      <li><code>*staging*</code> cocok dengan host yang mengandung kata "staging".</li>
+      <li><code>perusahaan.com/admin/*</code> hanya cocok dengan path tertentu.</li>
+      <li><code>https://*.perusahaan.com/*</code> dicocokkan ke URL lengkap, jadi bisa membedakan protokol.</li>
+      <li><code>/^https:\/\/(api|app)\.x\.com/</code> adalah regex (diapit garis miring) yang dicocokkan ke URL lengkap.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Cadangan</h2>
+    <div class="row">
+      <button id="export">Ekspor JSON</button>
+      <button id="import">Impor JSON</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+      <button id="reset">Kembalikan default</button>
+      <span class="muted">Bagikan file ekspor ke tim agar semua orang memakai aturan yang sama.</span>
+    </div>
+  </section>
+</main>
+<div id="toast"></div>
+<script src="shared.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

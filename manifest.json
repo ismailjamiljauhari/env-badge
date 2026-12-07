@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Env Badge",
+  "version": "1.0.0",
+  "description": "Tandai tab production, staging, dan local dengan banner berwarna agar tidak salah lingkungan.",
+  "permissions": ["storage", "activeTab"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Env Badge"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["shared.js", "content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}
