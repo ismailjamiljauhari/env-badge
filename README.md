@@ -8,8 +8,8 @@
 
 A tiny Chrome extension that paints a colored banner, border, tab-title prefix and favicon dot on the environments you choose: production, staging, dev or local.
 
-[![CI](https://github.com/USERNAME/env-badge/actions/workflows/ci.yml/badge.svg)](https://github.com/USERNAME/env-badge/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/USERNAME/env-badge)](https://github.com/USERNAME/env-badge/releases/latest)
+[![CI](https://github.com/ismailjamiljauhari/env-badge/actions/workflows/ci.yml/badge.svg)](https://github.com/ismailjamiljauhari/env-badge/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/ismailjamiljauhari/env-badge)](https://github.com/ismailjamiljauhari/env-badge/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
@@ -44,7 +44,7 @@ Env Badge makes the dangerous tab look dangerous.
 ## Install
 
 **From a release (recommended):**
-1. Download `env-badge-vX.Y.Z.zip` from [Releases](https://github.com/USERNAME/env-badge/releases/latest) and unzip it.
+1. Download `env-badge-vX.Y.Z.zip` from [Releases](https://github.com/ismailjamiljauhari/env-badge/releases/latest) and unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and select the unzipped folder.
 
@@ -91,7 +91,7 @@ Rules are checked **top to bottom, and the first match wins**. Put specific rule
 - [ ] i18n (en, id, ms, vi)
 - [ ] "Confirm before submit" guard on production forms
 
-Want one of these? See [good first issues](https://github.com/USERNAME/env-badge/labels/good%20first%20issue).
+Want one of these? See [good first issues](https://github.com/ismailjamiljauhari/env-badge/labels/good%20first%20issue).
 
 ## Contributing
 
@@ -118,7 +118,7 @@ Env Badge reads the current tab's URL only to decide whether to show a badge. It
 Env Badge memberi tanda warna (banner, bingkai layar, prefix judul tab, dan titik di favicon) pada lingkungan yang kamu tentukan, sehingga tab production langsung terlihat "berbahaya".
 
 ### Instalasi
-1. Unduh `env-badge-vX.Y.Z.zip` dari [Releases](https://github.com/USERNAME/env-badge/releases/latest), lalu ekstrak.
+1. Unduh `env-badge-vX.Y.Z.zip` dari [Releases](https://github.com/ismailjamiljauhari/env-badge/releases/latest), lalu ekstrak.
 2. Buka `chrome://extensions` dan aktifkan **Developer mode**.
 3. Klik **Load unpacked**, lalu pilih folder hasil ekstrak.
 
@@ -129,6 +129,6 @@ Env Badge memberi tanda warna (banner, bingkai layar, prefix judul tab, dan titi
 Aturan dicek dari atas ke bawah, dan aturan pertama yang cocok yang dipakai. Lihat tabel [Pattern syntax](#pattern-syntax) di atas untuk contoh pola.
 
 ### Kontribusi
-Kontribusi sangat diterima, termasuk issue dan PR dalam Bahasa Indonesia. Mulai dari issue berlabel [good first issue](https://github.com/USERNAME/env-badge/labels/good%20first%20issue) dan baca [CONTRIBUTING.md](CONTRIBUTING.md).
+Kontribusi sangat diterima, termasuk issue dan PR dalam Bahasa Indonesia. Mulai dari issue berlabel [good first issue](https://github.com/ismailjamiljauhari/env-badge/labels/good%20first%20issue) dan baca [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Kalau extension ini bermanfaat, beri ⭐ supaya lebih banyak developer menemukannya.
